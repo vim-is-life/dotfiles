@@ -318,17 +318,17 @@ setup_laptop_external() {
 	# The external monitor is always:
 	#
 	#   - left of the laptop
-	#   - primary
+	#   - not the primary tho because the polybar goes on primary monitor
 	#
 	# --auto intentionally avoids hard-coding a resolution so different HDMI
 	# or DisplayPort monitors can be hotplugged without modifying this script.
 	xrandr \
 		--output "$external" \
 		--auto \
-		--primary \
 		--pos 0x0 \
 		--output "$LAPTOP_INTERNAL_OUTPUT" \
 		--auto \
+		--primary \
 		--right-of "$external"
 
 	# Turn off anything outside the supported two-monitor topology.
