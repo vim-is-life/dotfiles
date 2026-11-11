@@ -120,7 +120,13 @@ lecturedl() {
 			;;
 		-h | --help)
 			printf '%s\n' \
-				'Usage: lecturedl [-w] [-G] [-p PROFILE] [--] [yt-dlp options] URL...'
+				"lecturedl - Download lecture recordings using yt-dlp.
+Usage: lecturedl [-w] [-G] [-p PROFILE] [--] [yt-dlp options] URL...
+    -w, --with-profile      Use Brave cookies with GNOME Keyring.
+    -p, --profile PROFILE  Select Brave profile (implies -w).
+    -G, --no-gnome         Use Brave cookies without GNOME Keyring.
+    -h, --help             Display usage information.
+Defaults to no cookies; forwards remaining arguments to yt-dlp."
 			return 0
 			;;
 		--)
