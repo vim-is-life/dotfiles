@@ -85,7 +85,7 @@
 
 ;;; 2026-10-26: adding functionality to cycle opacity
 ;; Opacity levels, in the order we want to cycle through.
-(defvar my/opacity-levels '(77 60 100 85)
+(defvar my/opacity-levels '(98 100 95 90 87)
   "Background opacity levels for graphical Emacs.")
 
 ;; Cycle to the next opacity level.
