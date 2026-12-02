@@ -1,0 +1,241 @@
+#!/usr/bin/env bash
+# Interactively record one or more X11 monitors with optional audio and webcam
+# preview. Requires: ffmpeg, rofi, xrandr, pactl, and optionally mpv.
+set -euo pipefail
+
+usage() {
+	echo "usage: $0 [output-file]" >&2
+	exit 1
+}
+
+choose_one() {
+	rofi -dmenu -i -p "$1"
+}
+
+choose_source() {
+	pactl list short sources |
+		rofi -dmenu -i -p "Select $1 audio source" |
+		awk '{print $2}'
+}
+
+###############################################################################
+# OUTPUT FILE
+###############################################################################
+
+if (($# > 1)); then
+	usage
+elif (($# == 1)); then
+	output_file=$1
+else
+	output_file=$(rofi -dmenu -p 'Output file' </dev/null) || exit 0
+fi
+[[ -n $output_file ]] || exit 0
+
+###############################################################################
+# ACTIVE MONITORS
+###############################################################################
+
+# Each array position describes one enabled monitor: name, size, and X11
+# origin. xrandr --listactivemonitors excludes disconnected displays.
+declare -a monitor_names monitor_widths monitor_heights monitor_x monitor_y
+while IFS=$'\t' read -r name width height x y; do
+	monitor_names+=("$name")
+	monitor_widths+=("$width")
+	monitor_heights+=("$height")
+	monitor_x+=("$x")
+	monitor_y+=("$y")
+done < <(
+	xrandr --listactivemonitors |
+		awk 'NR > 1 {
+            geometry = $3
+            sub(/^[^0-9]*/, "", geometry)
+            split(geometry, part, /[\\/x+]/)
+            print $NF "\t" part[1] "\t" part[3] "\t" part[5] "\t" part[6]
+        }'
+)
+
+((${#monitor_names[@]} > 0)) || {
+	echo 'No active monitors found.' >&2
+	exit 1
+}
+
+###############################################################################
+# SCREENS TO RECORD
+###############################################################################
+
+screen_choice=$(printf '%s\n' \
+	'All active screens' \
+	'Choose specific screen(s)' | choose_one 'Screens') || exit 0
+
+declare -a selected_indices
+case $screen_choice in
+'All active screens')
+	# "${!array[@]}" expands to the array's indexes (0, 1, ...), rather than
+	# its values.  Selecting all monitors therefore means selecting every index.
+	selected_indices=("${!monitor_names[@]}")
+	;;
+'Choose specific screen(s)')
+	# Keep the monitor name first so the selected rofi labels can be
+	# unambiguously mapped back to their array entries.
+	monitor_menu=$(
+		for index in "${!monitor_names[@]}"; do
+			printf '%s (%sx%s+%s+%s)\n' \
+				"${monitor_names[index]}" \
+				"${monitor_widths[index]}" \
+				"${monitor_heights[index]}" \
+				"${monitor_x[index]}" \
+				"${monitor_y[index]}"
+		done
+	)
+
+	# mapfile reads each line returned by rofi into selected_labels.  Rofi emits
+	# one line for every choice because -multi-select permits several monitors.
+	mapfile -t selected_labels < <(
+		printf '%s\n' "$monitor_menu" |
+			rofi -dmenu -i -multi-select -p 'Screen(s)'
+	)
+	((${#selected_labels[@]} > 0)) || exit 0
+
+	for label in "${selected_labels[@]}"; do
+		name=${label%% *}
+		for index in "${!monitor_names[@]}"; do
+			if [[ ${monitor_names[index]} == "$name" ]]; then
+				selected_indices+=("$index")
+				break
+			fi
+		done
+	done
+	;;
+*) exit 0 ;;
+esac
+
+((${#selected_indices[@]} > 0)) || exit 0
+
+# x11grab captures one rectangle. For a multi-monitor selection, capture the
+# smallest rectangle containing every selected monitor; gaps are included.
+first_index=${selected_indices[0]}
+min_x=${monitor_x[first_index]}
+min_y=${monitor_y[first_index]}
+max_x=$((monitor_x[first_index] + monitor_widths[first_index]))
+max_y=$((monitor_y[first_index] + monitor_heights[first_index]))
+
+for index in "${selected_indices[@]}"; do
+	right=$((monitor_x[index] + monitor_widths[index]))
+	bottom=$((monitor_y[index] + monitor_heights[index]))
+	((monitor_x[index] < min_x)) && min_x=${monitor_x[index]}
+	((monitor_y[index] < min_y)) && min_y=${monitor_y[index]}
+	((right > max_x)) && max_x=$right
+	((bottom > max_y)) && max_y=$bottom
+done
+
+capture_geometry="$((max_x - min_x))x$((max_y - min_y))"
+
+###############################################################################
+# AUDIO TO RECORD
+###############################################################################
+
+audio_choice=$(printf '%s\n' \
+	'No audio' \
+	'Microphone' \
+	'Desktop audio and microphone' | choose_one 'Audio') || exit 0
+
+mic=
+desktop=
+case $audio_choice in
+'No audio') ;;
+'Microphone')
+	mic=$(choose_source 'microphone') || exit 0
+	;;
+'Desktop audio and microphone')
+	desktop=$(choose_source 'desktop') || exit 0
+	mic=$(choose_source 'microphone') || exit 0
+	;;
+*) exit 0 ;;
+esac
+
+# "No audio" passes the first check without requiring a microphone.  The
+# remaining choices require the source(s) selected in their respective menus.
+[[ $audio_choice == 'No audio' || -n $mic ]] || exit 0
+[[ $audio_choice != 'Desktop audio and microphone' || -n $desktop ]] || exit 0
+
+###############################################################################
+# WEBCAM PREVIEW
+###############################################################################
+
+webcam_choice=$(printf '%s\n' 'No webcam preview' 'Open webcam preview' |
+	choose_one 'Webcam') || exit 0
+case $webcam_choice in
+'No webcam preview') ;;
+'Open webcam preview')
+	camera=$(find /dev -type c -name 'video*' -print 2>/dev/null |
+		rofi -dmenu -i -p 'Select webcam') || exit 0
+	[[ -n $camera ]] || exit 0
+	command -v mpv >/dev/null 2>&1 || {
+		echo 'mpv is required for the webcam preview.' >&2
+		exit 1
+	}
+	command -v notify-send >/dev/null 2>&1 && notify-send 'Opening webcam preview ...'
+	mpv "av://v4l2:$camera" --profile=low-latency --untimed &
+	;;
+*) exit 0 ;;
+esac
+
+###############################################################################
+# RECORDING FORMAT
+###############################################################################
+
+quality_choice=$(printf '%s\n' \
+	'Standard (30 FPS, H.264)' \
+	'Lossless (60 FPS, larger files)' | choose_one 'Quality') || exit 0
+case $quality_choice in
+'Standard (30 FPS, H.264)')
+	fps=30
+	lossless=false
+	;;
+'Lossless (60 FPS, larger files)')
+	fps=60
+	lossless=true
+	;;
+*) exit 0 ;;
+esac
+
+###############################################################################
+# START RECORDING
+###############################################################################
+
+if command -v notify-send >/dev/null 2>&1; then
+	notify-send 'Recording in Progress' "Recording to '$output_file' ..."
+fi
+
+# x11grab accepts an offset as DISPLAY+x,y.
+ffmpeg_args=(
+	-y
+	-f x11grab -s "$capture_geometry" -i "${DISPLAY}+${min_x},${min_y}"
+)
+
+if [[ -n $desktop ]]; then
+	ffmpeg_args+=(-f pulse -i "$desktop")
+fi
+
+if [[ -n $mic ]]; then
+	ffmpeg_args+=(-f pulse -i "$mic")
+fi
+
+if [[ -n $desktop || -n $mic ]]; then
+	ffmpeg_args+=(-map 0)
+	[[ -n $desktop ]] && ffmpeg_args+=(-map 1)
+	if [[ -n $mic ]]; then
+		if [[ -n $desktop ]]; then
+			ffmpeg_args+=(-map 2)
+		else
+			ffmpeg_args+=(-map 1)
+		fi
+	fi
+fi
+
+ffmpeg_args+=(-r "$fps" -s "$capture_geometry")
+if [[ $lossless == true ]]; then
+	ffmpeg_args+=(-vcodec libx264 -acodec pcm_s16le -preset ultrafast -crf 0 -threads 0)
+fi
+
+exec ffmpeg "${ffmpeg_args[@]}" "$output_file"
