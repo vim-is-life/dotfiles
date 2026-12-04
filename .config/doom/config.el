@@ -164,40 +164,42 @@
         "s" #'pdf-occur))
 
 ;; 2026-12-04: trying emureader for document viewing now
+(defun my/emureader-modeline ()
+  (setq-local mode-line-format
+              '(" %b "
+                mode-line-position
+                " "
+                mode-name)))
 (use-package! emureader
   ;; override pdf-tools as reader for pdfs
   :defer t
   :init
+  (add-hook 'emureader-mode-hook #'my/emureader-modeline t)
   (add-to-list 'auto-mode-alist
                '("\\.pdf\\'" . emureader-mode))
-
   (after! pdf-tools
     (add-to-list 'magic-mode-alist
-                 '("%PDF" . emureader-mode))))
-
-(after! emureader
+                 '("%PDF" . emureader-mode)))
+  :config
   (map! :map emureader-mode-map
         :n "n" #'emureader-next-page
         :n "p" #'emureader-previous-page
         :n "j" #'emureader-scroll-down-or-next-page
         :n "k" #'emureader-scroll-up-or-prev-page)
-  (after! evil                          ; should use emacs mode by default
-    (evil-set-initial-state 'emureader-mode 'emacs)))
+  (set-evil-initial-state! 'emureader-mode 'emacs))
 
 (defun my/nov-font-setup ()
   (face-remap-add-relative
    'shr-text
    :height 1.1
    :family "Iosevka"))
-
 (use-package! nov
-  :mode ("\\.epub\\'" . nov-mode))
-
-(after! nov
-  (add-hook 'nov-mode-hook #'my/nov-font-setup)
+  :mode ("\\.epub\\'" . nov-mode)
+  :hook (nov-mode-hook . my/nov-font-setup)
+  :config
   (setq nov-text-width 80)
-  (after! evil
-    (evil-set-initial-state 'nov-mode 'emacs)))
+  (set-evil-initial-state! 'nov-mode 'emacs))
+
 
 ;;; EMMS
 (after! emms
@@ -233,7 +235,7 @@
 
 ;; 2024-09-09 golden ratio
 (use-package golden-ratio
-  :hook (after-init . golden-ratio-mode)
+  ;; :hook (after-init . golden-ratio-mode)
   ;; :custom (golden-ratio-exclude-buffer-names '("doom:scratch"))
   :custom (golden-ratio-exclude-modes '(occur-mode calendar-mode))
   :custom (golden-ratio-exclude-buffer-regexp '(".*repl.*"
