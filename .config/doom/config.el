@@ -154,7 +154,7 @@
       doom-modeline-continuous-word-count-modes          ; show word count all the time for these modes
       '(markdown-mode gfm-mode org-mode))
 
-;;; pdf tools
+;;; document tools
 ;; 2026-10-27: add a way to do occur with convenient keybind
 (after! pdf-view
   ;; Search all occurrences in the current PDF.
@@ -162,6 +162,42 @@
         :localleader
         :desc "Search PDF occurrences"
         "s" #'pdf-occur))
+
+;; 2026-12-04: trying emureader for document viewing now
+(use-package! emureader
+  ;; override pdf-tools as reader for pdfs
+  :defer t
+  :init
+  (add-to-list 'auto-mode-alist
+               '("\\.pdf\\'" . emureader-mode))
+
+  (after! pdf-tools
+    (add-to-list 'magic-mode-alist
+                 '("%PDF" . emureader-mode))))
+
+(after! emureader
+  (map! :map emureader-mode-map
+        :n "n" #'emureader-next-page
+        :n "p" #'emureader-previous-page
+        :n "j" #'emureader-scroll-down-or-next-page
+        :n "k" #'emureader-scroll-up-or-prev-page)
+  (after! evil                          ; should use emacs mode by default
+    (evil-set-initial-state 'emureader-mode 'emacs)))
+
+(defun my/nov-font-setup ()
+  (face-remap-add-relative
+   'shr-text
+   :height 1.1
+   :family "Iosevka"))
+
+(use-package! nov
+  :mode ("\\.epub\\'" . nov-mode))
+
+(after! nov
+  (add-hook 'nov-mode-hook #'my/nov-font-setup)
+  (setq nov-text-width 80)
+  (after! evil
+    (evil-set-initial-state 'nov-mode 'emacs)))
 
 ;;; EMMS
 (after! emms

@@ -90,10 +90,16 @@
   :recipe (:host github :repo "Myriad-Dreamin/tinymist"))
 
 ;; 2026-09-20: adding devcontainer management to emacs
-(package! devcontainer)
+;; (package! devcontainer)
 
 ;; 2026-09-21: trying the agentic workflow
 ;; (package! aidermacs)
 ;; 2026-10-19: trying codex instead
 (package! codex
   :recipe (:host github :repo "benthamite/codex"))
+
+;; 2026-12-04: trying emureader for document viewing now
+(package! emureader)
+
+;; 2026-12-04: trying nov.el for epub
+(package! nov)
