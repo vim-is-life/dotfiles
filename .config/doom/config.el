@@ -32,6 +32,17 @@
 ;; 2024-12-10: setting default font to sexy berkeley mono
 (setq doom-font (font-spec :family "Berkeley Mono" :size 15.0 :weight 'semi-bold))
 
+;; 2026-12-04: setting variable pitch font (requires "fonts-ibm-plex" on debian)
+(setq variable-pitch-spacing 0.2
+      variable-pitch-font-name (seq-find (lambda (fam) (member fam (font-family-list)))
+                                         '("IBM Plex Serif" ; needs "fonts-ibm-plex" on deb
+                                           "C059" "P052" 
+                                           "DejaVu Serif" "Noto Serif"))
+      doom-variable-pitch-font (font-spec :family variable-pitch-font-name :size 28 :weight 'medium))
+(add-hook 'variable-pitch-mode-hook     ; also let's set line spacing while we're at it
+          (lambda ()
+            (setq-local line-spacing
+                        (when variable-pitch-mode variable-pitch-spacing))))
 
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
