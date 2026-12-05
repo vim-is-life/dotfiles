@@ -173,6 +173,8 @@
 (use-package! emureader
   ;; override pdf-tools as reader for pdfs
   :defer t
+  ;; doesn't seem to work like i want it to for some reason...
+  ;; :hook (nov-mode . evil-emacs-state) 
   :init
   (add-hook 'emureader-mode-hook #'my/emureader-modeline t)
   (add-to-list 'auto-mode-alist
@@ -185,20 +187,15 @@
         :n "n" #'emureader-next-page
         :n "p" #'emureader-previous-page
         :n "j" #'emureader-scroll-down-or-next-page
-        :n "k" #'emureader-scroll-up-or-prev-page)
-  (set-evil-initial-state! 'emureader-mode 'emacs))
+        :n "k" #'emureader-scroll-up-or-prev-page))
 
-(defun my/nov-font-setup ()
-  (face-remap-add-relative
-   'shr-text
-   :height 1.1
-   :family "Iosevka"))
+;; 2026-12-04: using nov for epubs 
 (use-package! nov
   :mode ("\\.epub\\'" . nov-mode)
-  :hook (nov-mode-hook . my/nov-font-setup)
+  ;; doesn't seem to work like i want it to for some reason...
+  ;; :hook (nov-mode . evil-emacs-state) 
   :config
-  (setq nov-text-width 80)
-  (set-evil-initial-state! 'nov-mode 'emacs))
+  (setq nov-text-width 80))
 
 
 ;;; EMMS
