@@ -198,6 +198,10 @@
   (setq nov-text-width 80))
 
 
+;; 2026-12-04: diable ivy in compilation mode
+(after! ivy
+  (define-key global-map [remap compile] nil))
+
 ;;; EMMS
 (after! emms
   (require 'emms-mpris)
