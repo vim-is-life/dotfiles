@@ -97,6 +97,8 @@ C059, P052, and then some fallback fonts if we can't find those.")
 ;; they are implemented.
 
 
+;; 2026-12-07: Enabling windmove to slowly start moving to vanilla emacs
+(windmove-default-keybindings)
 
 ;;; 2026-10-26: adding functionality to cycle opacity
 ;; Opacity levels, in the order we want to cycle through.
