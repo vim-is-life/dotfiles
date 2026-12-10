@@ -140,7 +140,27 @@ C059, P052, and then some fallback fonts if we can't find those.")
 ;; (add-hook 'find-file-hook 'no-junk-please-were-unixish) ;; call the function defined earlier i believe this is doing
 
 ;;; Miscellaneous config
-(setq ispell-program-name "aspell")
+;; 2026-12-09: registering our dictionaries we will use
+(after! spell-fu
+  (setq ispell-program-name "aspell"
+        ispell-dictionary "en_US")
+
+  (defun my/spell-fu-register-dictionaries ()
+    "Add the spell-fu dictionaries for checking in English and Spanish. I
+somehow find that this plays best if we do something like the following to
+ensure personal dictionaries are set first:
+
+[ -e \"$dir/.aspell.en.pws\" ] ||
+    printf \"personal_ws-1.1 en 0\\n\" > \"$EMACSDIR/.aspell.en.pws\"
+
+[ -e \"$dir/.aspell.es.pws\" ] ||
+    printf \"personal_ws-1.1 es 0\\n\" > \"$EMACSDIR/.aspell.es.pws\""
+    (dolist (lang '("en_US" "es"))
+      (spell-fu-dictionary-add
+       (spell-fu-get-ispell-dictionary lang))))
+
+  (add-hook 'spell-fu-mode-hook
+            #'my/spell-fu-register-dictionaries))
 
 (setq lsp-tex-server 'texlab)   ; latex lsp
 
