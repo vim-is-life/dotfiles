@@ -36,4 +36,4 @@ source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source ~/.config/shell/env_vars
 source ~/.config/shell/funcs
 source ~/.config/shell/bash_and_zsh_aliases
-neofetch
+fastfetch
