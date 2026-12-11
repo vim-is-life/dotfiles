@@ -96,6 +96,11 @@ C059, P052, and then some fallback fonts if we can't find those.")
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
+;;; Adding my own custom configs in separate files
+(add-to-list 'load-path
+             (expand-file-name "lisp" doom-user-dir))
+
+(require 'dm/funcs)
 
 ;; 2026-12-07: Enabling windmove to slowly start moving to vanilla emacs
 (windmove-default-keybindings)
