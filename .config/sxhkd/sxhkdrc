@@ -2,11 +2,14 @@
 # terminal emulator: used to be alacritty, but going to try emacs
 super + Return
     emacsclient -a'' -c -n -e '(dm/vterm-standalone)'
-    # alacritty
 
 # terminal: eshell: open eshell terminal window
 super + shift + Return
     emacsclient -a'' -c -n -e '(dm/eshell-standalone)'
+
+# fallback terminal emulator if ever have issue
+super + alt + Return
+    alacritty
 
 # program launcher
 super + space
