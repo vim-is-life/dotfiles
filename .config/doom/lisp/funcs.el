@@ -9,4 +9,14 @@ Added 2026-12-11."
   ;; (delete-other-windows)
   t)
 
+(defun dm/eshell-no-evil ()
+  "Open Eshell without Evil in the current window.
+Added 2026-12-11."
+  (interactive)
+  (+eshell/here)
+  (evil-local-mode -1)
+  ;; (delete-other-windows)
+  t)
+
+
 (provide 'dm/funcs)

@@ -1,7 +1,12 @@
 ###### WM INDEPENDENT ##########################################################
-# terminal emulator
+# terminal emulator: used to be alacritty, but going to try emacs
 super + Return
-	alacritty
+    emacsclient -a'' -c -n -e '(with-selected-frame (make-frame) (dm/vterm-no-evil))'
+    # alacritty
+
+# terminal: eshell: open eshell terminal window
+super + shift + Return
+    emacsclient -a'' -c -n -e '(with-selected-frame (make-frame) (dm/eshell-no-evil))'
 
 # program launcher
 super + space
