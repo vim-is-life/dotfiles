@@ -341,6 +341,9 @@ ensure personal dictionaries are set first:
                         (:startgroup . nil)
                         ("anth100" . ?a) ("cs341" . ?d) ("cs377" . ?t)
                         ("eaes101" . ?e) ("hon301" . ?h) ("math220" . ?m)
+                        (:endgroup . nil)
+                        (:startgroup . nil)
+                        ("noexport" . ?n)
                         (:endgroup . nil)))
   ;; 2026-01-14: setting stop clock on idle
   (setq
