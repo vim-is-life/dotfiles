@@ -36,10 +36,19 @@
 (defvar my/variable-pitch-spacing 0.2
   "Spacing to use for variable pitch fonts")
 (defvar my/variable-pitch-font-name
-  (seq-find (lambda (fam) (member fam (font-family-list)))
-            '("IBM Plex Serif"          ; needs "fonts-ibm-plex" on deb
-              "C059" "P052" 
-              "DejaVu Serif" "Noto Serif"))
+  ;; NOTE / FIXME: intent of the bottom is to select font with fallback. it
+  ;;     currently only works when eval'd interactively and not when eval'd on load.
+  ;;     intution: because i start emacs as a daemon, `font-family-list` is not
+  ;;     returning the full list of fonts that i would expect it to because there is
+  ;;     not created frame when func is called. This could likely be fixed by
+  ;;     defering font selection until we have a frame, but i don't have time to do
+  ;;     this right now where i can actually look it over instead of slopping it, so
+  ;;     i just hardcode font for now.
+  ;; (seq-find (lambda (fam) (member fam (font-family-list)))
+  ;;           '("IBM Plex Serif"          ; needs "fonts-ibm-plex" on deb
+  ;;             "C059" "P052" 
+  ;;             "DejaVu Serif" "Noto Serif"))
+  "IBM Plex Serif"
   "Font name to use for variable pitch. Search for (in order) IBM Plex Serif,
 C059, P052, and then some fallback fonts if we can't find those.")
 (setq doom-variable-pitch-font (font-spec :family my/variable-pitch-font-name :size 28 :weight 'medium))
