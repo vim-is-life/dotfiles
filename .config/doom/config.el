@@ -100,7 +100,7 @@ C059, P052, and then some fallback fonts if we can't find those.")
 (add-to-list 'load-path
              (expand-file-name "lisp" doom-user-dir))
 
-(require 'dm/funcs)
+(require 'dm/funcs "funcs")
 
 ;; 2026-12-07: Enabling windmove to slowly start moving to vanilla emacs
 (windmove-default-keybindings)
