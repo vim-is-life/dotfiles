@@ -206,13 +206,6 @@ ensure personal dictionaries are set first:
       '(markdown-mode gfm-mode org-mode))
 
 ;;; document tools
-;; 2026-10-27: add a way to do occur with convenient keybind
-(after! pdf-view
-  ;; Search all occurrences in the current PDF.
-  (map! :map pdf-view-mode-map
-        :localleader
-        :desc "Search PDF occurrences"
-        "s" #'pdf-occur))
 
 ;; 2026-12-04: trying emureader for document viewing now
 (defun my/emureader-modeline ()
@@ -232,13 +225,7 @@ ensure personal dictionaries are set first:
                '("\\.pdf\\'" . emureader-mode))
   (after! pdf-tools
     (add-to-list 'magic-mode-alist
-                 '("%PDF" . emureader-mode)))
-  :config
-  (map! :map emureader-mode-map
-        :n "n" #'emureader-next-page
-        :n "p" #'emureader-previous-page
-        :n "j" #'emureader-scroll-down-or-next-page
-        :n "k" #'emureader-scroll-up-or-prev-page))
+                 '("%PDF" . emureader-mode))))
 
 ;; 2026-12-04: using nov for epubs 
 (use-package! nov
@@ -493,67 +480,4 @@ ensure personal dictionaries are set first:
 (setq org-drill-add-random-noise-to-intervals-p t)
 
 ;;; Keybinds
-;; 2025-07-13: adding back in jk remap
-(setq evil-escape-key-sequence "jk")
-
-;; winner mode
-(map! :leader
-      (:prefix ("w" . "window")
-       :desc "Winner redo" "<right>" #'winner-redo
-       :desc "Winner undo" "<left>" #'winner-undo))
-
-;; emms + mpvi
-;;; EMMS + mpvi controls
-(map! :leader
-      (:prefix ("e" . "music")
-       :desc "Playlist"            "a" #'emms-playlist-mode-go
-       :desc "Pause/resume"        "x" #'emms-pause
-       :desc "Stop"                "s" #'emms-stop
-       :desc "Previous"            "p" #'emms-previous
-       :desc "Next"                "n" #'emms-next
-       :desc "Play file"           "o" #'emms-play-file
-       :desc "Play directory"      "r" #'emms-play-directory-tree
-       :desc "Add directory"       "R" #'emms-add-directory-tree))
-
-;; ledger-mode: Make C-p go to previous uncleared and C-n go to next uncleared.
-(map! :mode 'ledger-mode
-      (:desc "Previous uncleared trans" :n "C-p" #'ledger-navigate-previous-uncleared
-       :desc "Next uncleared trans" :n "C-n" #'ledger-navigate-next-uncleared))
-
-;; 2024-09-10: golden-ratio: hook into window move commands to do auto resizing
-;; TODO: do this in a better way where it just hooks in after an evil window jump command
-(map! :mode 'golden-ratio-mode
-      :leader
-      (:prefix ("w" . "Golden ratio window functions")
-       :desc "Move to right window" "l" (cmd! (evil-window-right 1) (golden-ratio))
-       :desc "Move to left window"  "h" (cmd! (evil-window-left 1) (golden-ratio))
-       :desc "Move to upper window" "k" (cmd! (evil-window-up 1) (golden-ratio))
-       :desc "Move to lower window" "j" (cmd! (evil-window-down 1) (golden-ratio))
-       :desc "Toggle golden ratio"  "t" #'golden-ratio-mode))
-
-;; 2024-09-11: adding keymap for inserting date regardless of mode
-(map! :desc "Insert the current date"
-      :i "C-d"
-      (cmd! (insert (string-trim (shell-command-to-string "date '+%Y-%m-%d'")))))
-
-;; org mode
-(map! :map org-mode-map
-      :desc "Move timestamp down a day" :n "C-k" #'org-timestamp-down-day
-      :desc "Move timestamp up a day" :n "C-j" #'org-timestamp-up-day)
-
-;; erc
-(map! :localleader
-      (:prefix ("i" . "IRC (ERC) control")
-       :desc "Switch to ERC buffer" "s" #'erc-switch-to-buffer))
-
-;; 2026-10-19: keybind for codex
-(map! :leader
-      :prefix ("a" . "AI")
-      :desc "Open codex" "c" #'codex
-      :desc "Codex commands" "C" #'codex-transient)
-
-
-;; 2026-10-26: Doom shortcut for toggling thru opacity: SPC t T
-(map! :leader
-      :desc "Cycle background opacity"
-      "t T" #'my/cycle-opacity)
+(require 'dm/keybinds "keybinds")
