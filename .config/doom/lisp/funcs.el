@@ -73,4 +73,9 @@ Added 2026-12-11."
   (interactive)
   (dm/fossil-run "changes"))
 
+(defun my/fossil-ui ()
+  "Launch the Fossil web interface."
+  (interactive)
+  (my/fossil-run "ui"))
+
 (provide 'dm/funcs)
