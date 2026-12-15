@@ -48,4 +48,29 @@ Added 2026-12-11."
                     ;; use default hook ordering (nil) and make it local to new buffer (t)
                     nil t))))))
 
+
+;;; FOSSIL 
+(defun dm/fossil-run (arguments)
+  "Run Fossil with ARGUMENTS from the checkout root."
+  (let ((default-directory
+         (or (locate-dominating-file default-directory ".fslckout")
+             (locate-dominating-file default-directory "_FOSSIL_")
+             (user-error "Not inside a Fossil checkout"))))
+    (compile (concat "fossil " arguments))))
+
+(defun dm/fossil-addremove ()
+  "Discover new and missing files in the Fossil checkout."
+  (interactive)
+  (dm/fossil-run "addremove --dotfiles"))
+
+(defun dm/fossil-addremove-dry-run ()
+  "Preview new and missing files."
+  (interactive)
+  (dm/fossil-run "addremove --dotfiles --dry-run"))
+
+(defun dm/fossil-changes ()
+  "Show pending Fossil changes."
+  (interactive)
+  (dm/fossil-run "changes"))
+
 (provide 'dm/funcs)

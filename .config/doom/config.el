@@ -479,5 +479,12 @@ ensure personal dictionaries are set first:
 ;; 2025-12-02: adding org drill stuff
 (setq org-drill-add-random-noise-to-intervals-p t)
 
+;;; 2026-12-14: adding fossil
+(use-package! vc-fossil
+  :defer t
+  :init
+  ;; prepend fossil to vc list
+  (add-to-list 'vc-handled-backends 'Fossil))
+
 ;;; Keybinds
 (require 'dm/keybinds "keybinds")

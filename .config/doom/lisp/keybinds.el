@@ -1,4 +1,5 @@
 ;;; .config/doom/lisp/keybinds.el -*- lexical-binding: t; -*-
+(require 'dm/funcs "funcs")
 
 ;; 2025-07-13: adding back in jk remap
 (setq evil-escape-key-sequence "jk")
@@ -79,6 +80,25 @@
       :prefix ("a" . "AI")
       :desc "Open codex" "c" #'codex
       :desc "Codex commands" "C" #'codex-transient)
+
+;; 2026-12-14: keybinds for vc/fossil
+(map! :leader
+      (:prefix ("v" . "version control")
+       :desc "VC status"        "s" #'vc-dir
+       :desc "Next action"      "v" #'vc-next-action
+       :desc "Diff"             "d" #'vc-diff
+       :desc "File history"     "l" #'vc-print-log
+       :desc "Repository log"   "L" #'vc-print-root-log
+       :desc "Annotate"         "a" #'vc-annotate
+       :desc "Previous version" "p" #'vc-revision-other-window
+       :desc "Revert file"      "r" #'vc-revert
+       :desc "Update"           "u" #'vc-update
+
+       (:prefix ("f" . "fossil")
+        :desc "Add/remove"              "a" #'dm/fossil-addremove
+        :desc "Dry run of addremove"    "A" #'dm/fossil-addremove-dry-run
+        :desc "Changes"                 "s" #'dm/fossil-changes
+        :desc "Fossil UI"               "w" #'dm/fossil-ui)))
 
 
 ;;; IRC

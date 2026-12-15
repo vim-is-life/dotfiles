@@ -103,3 +103,6 @@
 
 ;; 2026-12-04: trying nov.el for epub
 (package! nov)
+
+;; 2026-12-14: trying fossil for scm
+(package! vc-fossil)
