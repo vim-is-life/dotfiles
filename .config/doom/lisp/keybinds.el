@@ -30,10 +30,8 @@
       :desc "Move timestamp down a day" :n "C-k" #'org-timestamp-down-day
       :desc "Move timestamp up a day" :n "C-j" #'org-timestamp-up-day)
 
-;; 2024-09-11: adding keymap for inserting date regardless of mode
-(map! :desc "Insert the current date"
-      :i "C-d"
-      (cmd! (insert (string-trim (shell-command-to-string "date '+%Y-%m-%d'")))))
+;; 2026-12-16: updating the insert date keybind
+(global-set-key (kbd "C-c d") #'dm/insert-date)
 
 
 ;;; WINDOW STUFf

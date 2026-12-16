@@ -1,5 +1,6 @@
 ;;; .config/doom/lisp/funcs.el -*- lexical-binding: t; -*-
 
+;;; MISC UTILITY
 (defun dm/vterm-no-evil ()
   "Open Vterm without Evil in the current window.
 Added 2026-12-11."
@@ -47,6 +48,12 @@ Added 2026-12-11."
                         (delete-frame frame)))
                     ;; use default hook ordering (nil) and make it local to new buffer (t)
                     nil t))))))
+
+;; Insert the current date in ISO format.
+(defun dm/insert-date ()
+  "Insert the current local date in YYYY-MM-DD format."
+  (interactive)
+  (insert (format-time-string "%Y-%m-%d")))
 
 
 ;;; FOSSIL 
