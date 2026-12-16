@@ -31,8 +31,12 @@
       :desc "Move timestamp up a day" :n "C-j" #'org-timestamp-up-day)
 
 ;; 2026-12-16: updating the insert date keybind
-(global-set-key (kbd "C-c d") #'dm/insert-date)
+(map! :desc "Insert today's date at point"
+      "C-c d" #'dm/insert-date)
 
+;; 2026-12-16: Alias the native Calc dispatch prefix.
+(map! :desc "Calc dispatch (calc, quick calc, keypad, and more)"
+      "C-c c" #'calc-dispatch)
 
 ;;; WINDOW STUFf
 ;; winner mode
