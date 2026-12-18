@@ -180,6 +180,22 @@ ensure personal dictionaries are set first:
 
 ;; elfeed
 (add-hook! 'elfeed-search-mode-hook 'elfeed-update)
+;; Elfeed and EWW configuration
+;; Read blog articles directly within Emacs, without JavaScript.
+(after! elfeed
+  ;; Use EWW for links opened from Elfeed.
+  (dolist (hook '(elfeed-search-mode-hook
+                  elfeed-show-mode-hook))
+    (add-hook hook
+              (lambda ()
+                (setq-local browse-url-browser-function
+                            #'eww-browse-url)))))
+
+(after! eww
+  ;; Configure EWW for comfortable reading.
+  (setq eww-auto-rename-buffer 'title
+        shr-use-fonts nil
+        shr-width 100))
 
 ;; vterm
 (setq vterm-shell "/usr/bin/zsh")
