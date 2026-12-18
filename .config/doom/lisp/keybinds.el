@@ -1,6 +1,8 @@
 ;;; .config/doom/lisp/keybinds.el -*- lexical-binding: t; -*-
 (require 'dm/funcs "funcs")
 
+(require 'dm/desktop "desktop")
+
 ;; 2025-07-13: adding back in jk remap
 (setq evil-escape-key-sequence "jk")
 
@@ -108,5 +110,10 @@
 (map! :localleader
       (:prefix ("i" . "IRC (ERC) control")
        :desc "Switch to ERC buffer" "s" #'erc-switch-to-buffer))
+
+
+;;; Desktop stuff
+(map! (:prefix ("C-c b" . "BSPWM and Desktop")
+       :desc "Rename/restore BSPWM desktop" "r" #'dm/bspwm-rename-desktop))
 
 (provide 'dm/keybinds)
