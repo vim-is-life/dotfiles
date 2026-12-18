@@ -13,21 +13,16 @@ WORKSTATION_HOSTNAME="arctic"
 # updating for the internal panel name.
 LAPTOP_INTERNAL_OUTPUT="eDP-1"
 
-# Workspace layout:
-#
-# Single monitor:
-#
-#   Main Schl Code M2 Comm KPXC M3 Mdia Agnd Sys
-#
-# Dual monitor:
-#
-#   monitor 1: Main Schl Code M2 Comm
-#   monitor 2: KPXC M3 Mdia Agnd Sys
-#
 # On the laptop, the external monitor is monitor 1 and the internal display is
 # monitor 2.
-MON_1_WORKSPACES="Main Schl Code M2 Comm"
-MON_2_WORKSPACES="KPXC M3 Mdia Agnd Sys"
+# Fall back to four workspaces if no complete layout is provided.
+# We get the actually monitor workspace variables from being exported from the
+# bspwmrc script
+if [ -z "${MON_1_WORKSPACES:-}" ] ||
+	[ -z "${MON_2_WORKSPACES:-}" ]; then
+	MON_1_WORKSPACES="I II"
+	MON_2_WORKSPACES="III IV"
+fi
 
 ###############################################################################
 # INVOCATION MODE

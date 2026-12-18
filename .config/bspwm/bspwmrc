@@ -59,15 +59,29 @@ bspc rule -a Kupfer.py focus=on
 bspc rule -a Zathura state=tiled
 bspc rule -a Emacs state=tiled
 
-# seems i need to do this because the one-shot rule doesn't work on all devices
-bspc rule -a Alacritty:btop desktop='^10' locked=on         # sys workspace
-bspc rule -a easyeffects desktop='^10'                      # sys workspace
-bspc rule -a KeePassXC desktop='^6' locked=on               # kpxc workspace
-bspc rule -a mpv desktop='^8' follow=on                     # mdia workspace
-bspc rule -a "Jellyfin Media Player" desktop='^8' follow=on # mdia workspace
-bspc rule -a zoom desktop='^5' follow=on                    # mtgs workspace
-bspc rule -a thunderbird-default desktop='^5' follow=on     # mtgs workspace
-bspc rule -a Signal desktop='^5' follow=on                  # mtgs workspace
+# Workspace layout:
+#
+# Permanent destinations:
+#   Agnd - Agenda and planning
+#   Comm - Live communication
+#   Mdia - Media and entertainment
+#   Mail - Email and correspondence
+#   Sys  - System utilities and credentials
+#
+# Flexible working contexts:
+#   W1 through W5
+#
+# Single-monitor operation is the primary use case.
+export MON_1_WORKSPACES="Agnd W1 W2 W3 Comm"
+export MON_2_WORKSPACES="W4 W5 Mdia Mail Sys"
+bspc rule -a Alacritty:btop desktop='Sys' locked=on           # system utilities
+bspc rule -a easyeffects desktop='Sys'                        # system utilities
+bspc rule -a KeePassXC desktop='Sys' locked=on                # system utilities
+bspc rule -a mpv desktop='Mdia' follow=on                     # media
+bspc rule -a "Jellyfin Media Player" desktop='Mdia' follow=on # media
+bspc rule -a zoom desktop='Comm' follow=on                    # live communication
+bspc rule -a Signal desktop='Comm'                            # live communication
+bspc rule -a thunderbird-default desktop='Mail'               # correspondence
 
 # make sure this is run sync, otherwise my monitors don't get defined in the right way
 # Configure whatever monitors exist at initial bspwm startup.
@@ -122,7 +136,7 @@ _run syncthing --allow-newer-config
 _run systemctl --user restart wireplumber pipewire-pulse pipewire
 _run ~/.config/polybar/polybar-launch.sh # TODO: switch to a lemonbar-based setup eventually
 _run xfce4-power-manager
-_run easyeffects
+# _run easyeffects
 _run /usr/bin/emacs --daemon
 # TODO add something to be able to
 # - start emacs daemon
