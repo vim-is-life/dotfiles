@@ -85,4 +85,18 @@ Added 2026-12-11."
   (interactive)
   (dm/fossil-run "ui"))
 
+
+;;; SEARCH
+(defun dm/wordreference-spanish (word)
+  "Look up WORD on WordReference in a private LibreWolf window."
+  (interactive
+   (list (read-string "English → Spanish: "
+                      (thing-at-point 'word t))))
+  (start-process
+   "wordreference" nil
+   "librewolf" "--private-window"
+   (concat "https://www.wordreference.com/enes/"
+           (url-hexify-string word))))
+
+
 (provide 'dm/funcs)

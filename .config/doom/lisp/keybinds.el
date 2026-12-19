@@ -117,4 +117,11 @@
        :desc "Rename/restore BSPWM desktop" "r" #'dm/bspwm-rename-desktop
        :desc "Reset recorded names" "R" #'dm/bspwm-reset-desktop-names))
 
+
+;;; SEARCH
+(map! :leader
+      :desc "WordReference Spanish"
+      "s w" #'dm/wordreference-spanish)
+
+
 (provide 'dm/keybinds)
