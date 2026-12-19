@@ -114,6 +114,7 @@
 
 ;;; Desktop stuff
 (map! (:prefix ("C-c b" . "BSPWM and Desktop")
-       :desc "Rename/restore BSPWM desktop" "r" #'dm/bspwm-rename-desktop))
+       :desc "Rename/restore BSPWM desktop" "r" #'dm/bspwm-rename-desktop
+       :desc "Reset recorded names" "R" #'dm/bspwm-reset-desktop-names))
 
 (provide 'dm/keybinds)
