@@ -1,15 +1,11 @@
 ;;; .config/doom/lisp/desktop.el -*- lexical-binding: t; -*-
 
+(require 'cl-lib)
+(require 'subr-x)
+
 ;;; BSPWM desktop management
 (defvar dm/bspwm-desktop-names nil
   "Alist mapping BSPWM desktop IDs to their original names.")
-
-(defun dm/bspwm-clear-original-desktop-names ()
-  "Clear the stored original desktop names. Potential use case is if original
-names went bad for some reason, then you try to reset the names to the right
-ones and then clear the borked stored originals."
-  (interactive)
-  (setf dm/bspwm-desktop-names nil))
 
 (defun dm/bspc (command)
   "Execute a bspc COMMAND and return its trimmed output."
@@ -18,6 +14,29 @@ ones and then clear the borked stored originals."
                          (split-string-and-unquote command)))
       (user-error "bspc: %s" (buffer-string)))
     (string-trim (buffer-string))))
+
+(defun dm/bspwm-load-original-desktop-names ()
+  "Construct a desktop ID to original name alist from the environment."
+  (let ((names (append
+                (thread-first "MON_1_WORKSPACES"
+                  getenv
+                  (split-string nil t))
+                (thread-first "MON_2_WORKSPACES"
+                  getenv
+                  (split-string nil t))))
+        (ids (thread-first "bspc query -D"
+               shell-command-to-string
+               string-trim
+               split-string)))
+    (unless (= (length ids) (length names))
+      (user-error "BSPWM desktop count does not match original names"))
+    (cl-mapcar #'cons ids names)))
+
+(defun dm/bspwm-reload-desktop-names! ()
+  "Refresh the stored original BSPWM desktop name mapping."
+  (interactive)
+  (setf dm/bspwm-desktop-names
+        (dm/bspwm-load-original-desktop-names)))
 
 (defun dm/bspwm-current-desktop (&optional id)
   "Return the focused BSPWM desktop name, or its ID if ID is non-nil."
@@ -34,9 +53,7 @@ ones and then clear the borked stored originals."
                               current nil #'equal))
          (name (if restore original
                  (read-string "Desktop name: " current))))
-    (dm/bspc (format "desktop %s -n %S" id name))
-    (setf (alist-get id dm/bspwm-desktop-names nil nil #'equal)
-          original)))
+    (dm/bspc (format "desktop %s -n %S" id name))))
 
 
 (provide 'dm/desktop)
