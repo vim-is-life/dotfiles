@@ -244,5 +244,5 @@ timer() {
 #   whenfree12 --hours 09:00-18:00
 #   whenfree12 --days "next week" --hours 09:00-18:00 --min 15
 whenfree12() {
-	whenfree "$@" | awk -f ~/.config/when-free/12h.awk
+	whenfree "$@" | awk -f ~/.config/when-free/12h.awk | grep -ivE 'no free slot'
 }
