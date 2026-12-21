@@ -19,15 +19,15 @@
   "Construct a desktop ID to original name alist from the environment."
   (let ((names (append
                 (thread-first "MON_1_WORKSPACES"
-                  getenv
-                  (split-string nil t))
+                              getenv
+                              (split-string nil t))
                 (thread-first "MON_2_WORKSPACES"
-                  getenv
-                  (split-string nil t))))
+                              getenv
+                              (split-string nil t))))
         (ids (thread-first "bspc query -D"
-               shell-command-to-string
-               string-trim
-               split-string)))
+                           shell-command-to-string
+                           string-trim
+                           split-string)))
     (unless (= (length ids) (length names))
       (user-error "BSPWM desktop count does not match original names"))
     (cl-mapcar #'cons ids names)))
@@ -53,7 +53,8 @@
                               current nil #'equal))
          (name (if restore original
                  (read-string "Desktop name: " current))))
-    (dm/bspc (format "desktop %s -n %S" id name))))
+    (dm/bspc (format "desktop %s -n %S" id name))
+    (message "BSPWM: Renamed %s → %s" current name)))
 
 
 (provide 'dm/desktop)
