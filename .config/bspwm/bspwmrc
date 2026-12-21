@@ -72,8 +72,11 @@ bspc rule -a Emacs state=tiled
 #   W1 through W5
 #
 # Single-monitor operation is the primary use case.
-export MON_1_WORKSPACES="Agnd W1 W2 W3 Comm"
-export MON_2_WORKSPACES="W4 W5 Mdia Mail Sys"
+#     export MON_1_WORKSPACES="Agnd W1 W2 W3 Comm"
+#     export MON_2_WORKSPACES="W4 W5 Mdia Mail Sys"
+# this is what workspaces looked like as of 2026-12-20.
+# check the sourced file below for editting
+. ./desktoprc
 bspc rule -a Alacritty:btop desktop='Sys' locked=on           # system utilities
 bspc rule -a easyeffects desktop='Sys'                        # system utilities
 bspc rule -a KeePassXC desktop='Sys' locked=on                # system utilities

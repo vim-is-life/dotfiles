@@ -1,0 +1,3 @@
+# -*- mode: shell-script; -*-
+export MON_1_WORKSPACES="Agnd W1 W2 W3 Comm"
+export MON_2_WORKSPACES="W4 W5 Mdia Mail Sys"
