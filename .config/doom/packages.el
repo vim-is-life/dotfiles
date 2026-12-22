@@ -106,3 +106,6 @@
 
 ;; 2026-12-14: trying fossil for scm
 (package! vc-fossil)
+
+;; 2026-12-22: adding transclusion pack to let headlines from other file show up in current
+(package! org-transclusion)

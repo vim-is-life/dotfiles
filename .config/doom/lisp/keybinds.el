@@ -32,6 +32,14 @@
       :desc "Move timestamp down a day" :n "C-k" #'org-timestamp-down-day
       :desc "Move timestamp up a day" :n "C-j" #'org-timestamp-up-day)
 
+(map! :map org-mode-map
+      :prefix ("C-c T" . "Org Transclusion")
+      :desc "Toggle mode"  "t" #'org-transclusion-mode
+      :desc "Add"          "a" #'org-transclusion-add
+      :desc "Go to source" "o" #'org-transclusion-move-to-source
+      :desc "Refresh"      "g" #'org-transclusion-refresh
+      :desc "Live edit"    "e" #'org-transclusion-live-sync-start)
+
 ;; 2026-12-16: updating the insert date keybind
 (map! :desc "Insert today's date at point"
       "C-c d" #'dm/insert-date)
