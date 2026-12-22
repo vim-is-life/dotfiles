@@ -453,22 +453,23 @@ ensure personal dictionaries are set first:
 
 ;;; 2024-08-19 howm notetaking system config
 (use-package! howm
-  ;; :mode ("_howm\\.org\\'" . howm-mode)
-  :config (progn
-            (setq
-             howm-file-ext "_howm.org"
-             howm-directory "~/howm/"
-             howm-keyword-file (expand-file-name ".howm-keys" howm-directory)
-             howm-history-file (expand-file-name ".howm-history" howm-directory)
-             howm-file-name-format (concat "%Y/%m/%Y-%m-%d-%H%M%S"
-                                           howm-file-ext))
-            ;; look at enabling these if howm gets slow.
-            ;; see page 70 on tutorial
-            ;; howm-view-use-grep t                         ; use external grep
-            ;; howm-menu-refresh-after-save nil
-            ;; howm-menu-expiry-hours 1                     ; cache menu for n hours
-            ;; howm-menu-file "000-00-00-000000.txt"        ; don't *search*
-            (add-hook 'org-mode-hook 'howm-mode)))
+  :init
+  (require 'howm-org)
+
+  (setq howm-file-ext "_howm.org"
+        howm-directory "~/howm/"
+        howm-keyword-file (expand-file-name ".howm-keys" howm-directory)
+        howm-history-file (expand-file-name ".howm-history" howm-directory)
+        howm-file-name-format (concat "%Y/%m/%Y-%m-%d-%H%M%S"
+                                      howm-file-ext))
+
+  ;; Performance settings.
+  ;; See page 70 of the tutorial.
+  (setq howm-view-use-grep t)
+  ;; (setq howm-menu-refresh-after-save nil)
+  ;; (setq howm-menu-expiry-hours 1)
+  ;; (setq howm-menu-file "000-00-00-000000.txt")
+  )
 
 ;;; org ref stuff
 (after! org-ref-ivy
