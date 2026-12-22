@@ -392,10 +392,6 @@ ensure personal dictionaries are set first:
         org-icalendar-include-todo nil
         org-icalendar-alarm-time 30))
 
-;; 2026-12-22: config for the transclusion package
-(use-package! org-transclusion
-  :after org)
-
 ;;; calc settings
 (after! calc
   (use-package! calc-rref)
