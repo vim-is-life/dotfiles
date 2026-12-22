@@ -469,6 +469,17 @@ ensure personal dictionaries are set first:
   ;; (setq howm-menu-refresh-after-save nil)
   ;; (setq howm-menu-expiry-hours 1)
   ;; (setq howm-menu-file "000-00-00-000000.txt")
+  :config
+  (setq howm-excluded-file-regexp
+        (concat howm-excluded-file-regexp
+                "\\|"
+                (rx string-start
+                    (or ".stfolder"
+                        "bibs"
+                        "exported-docs"
+                        "media"
+                        "styles")
+                    (or "/" string-end))))
   )
 
 ;;; org ref stuff
