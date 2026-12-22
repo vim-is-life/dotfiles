@@ -1,6 +1,7 @@
 #!/bin/sh
-
-. ~/.config/shell/env_vars
+mkdir -p ~/.cache/bspwm/
+exec >"$HOME/.bspwm-startup.log" 2>&1
+set -x
 
 # Run a program in the background only if it is not already running.
 #
@@ -31,6 +32,8 @@ _start_picom() {
 	while pgrep -x picom >/dev/null; do sleep 0.5; done
 	picom &
 }
+
+_run sxhkd -t 2
 
 # BSPWM CONFIG ################################################################
 # TODO: adjust this to make a bit more elegant and also to work for hot plugging my laptop into things as well
@@ -76,7 +79,7 @@ bspc rule -a Emacs state=tiled
 #     export MON_2_WORKSPACES="W4 W5 Mdia Mail Sys"
 # this is what workspaces looked like as of 2026-12-20.
 # check the sourced file below for editting
-. ./desktoprc
+. ~/.config/bspwm/desktoprc
 bspc rule -a Alacritty:btop desktop='Sys' locked=on           # system utilities
 bspc rule -a easyeffects desktop='Sys'                        # system utilities
 bspc rule -a KeePassXC desktop='Sys' locked=on                # system utilities
@@ -174,7 +177,6 @@ _run xss-lock --transfer-sleep-lock -- i3lock --nofork --tiling --image /tmp/loc
 	sleep 0.1
 	bspc desktop '^1' -f
 ) &
-_run sxhkd -t 2
 
 # lately, been having weird issues with suspend. do this so that i have
 # something i can attach to for restarting bspwm
