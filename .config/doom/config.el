@@ -502,5 +502,9 @@ ensure personal dictionaries are set first:
   ;; prepend fossil to vc list
   (add-to-list 'vc-handled-backends 'Fossil))
 
+;; 2026-12-22: this is workaround because this pack doesn't play nice with vc-fossil
+(after! diff-hl-dired
+  (setq diff-hl-dired-extra-indicators nil))
+
 ;;; Keybinds
 (require 'dm/keybinds "keybinds")
