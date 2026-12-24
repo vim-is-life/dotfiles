@@ -328,6 +328,10 @@ ensure personal dictionaries are set first:
 
 ;;; org settings
 (after! org
+  ;; 2026-12-24: setting default columns
+  (setq org-columns-default-format
+        "%5TODO(State){X/} %40ITEM(Task) %17EFFORT(Estimated Effort){:} %CLOCKSUM")
+  
   ;; 2026-05-03
   (setq org-clock-sound "~/Music/MASTER BOOT RECORD - C-DEFRAG/mbr-timer-end-sound.wav")
 
