@@ -518,5 +518,10 @@ ensure personal dictionaries are set first:
 (after! diff-hl-dired
   (setq diff-hl-dired-extra-indicators nil))
 
+;; 2026-12-24: adding this so eldoc will always show
+(after! eldoc
+  (setq eldoc-idle-delay 0.1
+        eldoc-echo-area-use-multiline-p t))
+
 ;;; Keybinds
 (require 'dm/keybinds "keybinds")
