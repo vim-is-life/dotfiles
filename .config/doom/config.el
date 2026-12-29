@@ -204,12 +204,18 @@ ensure personal dictionaries are set first:
 (setq doc-view-continuous t)
 
 ;; 2026-11-11: dirvish -- change default rsync args
-(setq dirvish-rsync-args '("--archive"
-                           "--recursive"
-                           "--verbose"
-                           "-h"
-                           ;; "--compress"  ; may not need this if just doing lecture videos
-                           "--info=progress2"))
+(after! dirvish-rsync
+  (setf dirvish-rsync-args '("--archive" ; implies recursive
+                             "--recursive"
+                             "--verbose"
+                             "--human-readable"
+                             ;; "--compress"  ; may not need this if just doing lecture videos
+                             "--info=progress2")))
+
+(after! dirvish-yank
+  (setf dirvish-yank-auto-unmark nil    ;do not unmark my marked files when yank
+        dired-copy-preserve-time t      ;preserve mtime on copies
+        ))
 
 ;; 2024-12-04: display time and doom modeline settings
 (display-time-mode 1)                                     ; set display-time mode to be on for time in modeline
