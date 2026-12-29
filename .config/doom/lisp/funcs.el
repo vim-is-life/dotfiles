@@ -55,6 +55,25 @@ Added 2026-12-11."
   (interactive)
   (insert (format-time-string "%Y-%m-%d")))
 
+;; Use comint to process terminal escapes in rsync output
+(defun dm/dirvish-rsync-carriage-motion (orig proc output)
+  "Interpret carriage returns in Dirvish rsync output."
+  (let ((start (marker-position (process-mark proc)))
+        (rsync-p (eq (nth 3 (process-get proc 'details))
+                     'rsync)))
+    ;; Let Dirvish insert the output normally before processing it.
+    (funcall orig proc output)
+    ;; Only rsync's progress output needs carriage-return handling.
+    (when (and rsync-p
+               (buffer-live-p (process-buffer proc)))
+      (with-current-buffer (process-buffer proc)
+        ;; Permit rewriting progress lines in a read-only buffer.
+        (let ((inhibit-read-only t))
+          ;; Replace previous progress text instead of accumulating ^M lines.
+          (comint-carriage-motion
+           start (marker-position (process-mark proc))))))))
+
+
 
 ;;; FOSSIL 
 (defun dm/fossil-run (arguments)

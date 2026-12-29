@@ -210,12 +210,13 @@ ensure personal dictionaries are set first:
                              "--verbose"
                              "--human-readable"
                              ;; "--compress"  ; may not need this if just doing lecture videos
-                             "--info=progress2")))
+                             "--info=progress2,stats2")))
 
 (after! dirvish-yank
-  (setf dirvish-yank-auto-unmark nil    ;do not unmark my marked files when yank
-        dired-copy-preserve-time t      ;preserve mtime on copies
-        ))
+  (setf dired-copy-preserve-time t      ;preserve mtime on copies
+        )
+  (advice-add 'dirvish-yank-proc-filter ;add my own func to proc the term escapes rsync progress display uses
+              :around #'dm/dirvish-rsync-carriage-motion))
 
 ;; 2024-12-04: display time and doom modeline settings
 (display-time-mode 1)                                     ; set display-time mode to be on for time in modeline
