@@ -1,5 +1,9 @@
 ;;; .config/doom/lisp/funcs.el -*- lexical-binding: t; -*-
 
+(require 'browse-url)
+(require 'url-util)
+(require 'eww)
+
 ;;; MISC UTILITY
 (defun dm/vterm-no-evil ()
   "Open Vterm without Evil in the current window.
@@ -117,5 +121,22 @@ Added 2026-12-11."
    (concat "https://www.wordreference.com/enes/"
            (url-hexify-string word))))
 
+(defun dm/biblegateway (search-descriptor version &optional use-librewolf)
+  "Browse SEARCH-DESCRIPTOR on BibleGateway using translation VERSION.
+With a prefix argument USE-LIBREWOLF, browse using a private LibreWolf on the
+home profile. Otherwise, open the page in an EWW window."
+  (interactive
+   (list (read-string "Passage: ")
+         (completing-read "Translation (default NBLA): "
+                          '("NBLA" "NVI" "RVR1960" "ESV" "KJV" "NASB")
+                          nil t nil nil "NBLA")
+         current-prefix-arg))
+  (let ((url (format "https://www.biblegateway.com/passage/?search=%s&version=%s"
+                     (url-hexify-string search-descriptor)
+                     (url-hexify-string version))))
+    (if use-librewolf
+        (start-process "biblegateway" nil
+                       "librewolf" "-P" "home" "--private-window" url)
+      (eww url))))
 
 (provide 'dm/funcs)
