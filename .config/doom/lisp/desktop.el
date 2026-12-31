@@ -4,9 +4,6 @@
 (require 'subr-x)
 
 ;;; BSPWM desktop management
-(defvar dm/bspwm-desktop-names nil
-  "Alist mapping BSPWM desktop IDs to their original names.")
-
 (defun dm/bspc (command)
   "Execute a bspc COMMAND and return its trimmed output."
   (with-temp-buffer
@@ -31,6 +28,9 @@
     (unless (= (length ids) (length names))
       (user-error "BSPWM desktop count does not match original names"))
     (cl-mapcar #'cons ids names)))
+
+(defvar dm/bspwm-desktop-names (dm/bspwm-load-original-desktop-names)
+  "Alist mapping BSPWM desktop IDs to their original names.")
 
 (defun dm/bspwm-reload-desktop-names! ()
   "Refresh the stored original BSPWM desktop name mapping."
